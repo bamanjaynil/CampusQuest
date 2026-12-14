@@ -1,17 +1,27 @@
+import RetroButton from '../../components/RetroButton';
+import RetroCard from '../../components/RetroCard';
+
 export default function ExplorePage() {
   return (
     <section className="space-y-4">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <span className="inline-flex rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">
-          /explore
-        </span>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+      <RetroCard title="/explore">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="retro-badge retro-badge--open">OPEN QUESTS</span>
+          <span className="retro-badge retro-badge--xp">+120 XP</span>
+        </div>
+        <h2 className="retro-heading mt-3 text-sm sm:text-base" style={{ color: 'var(--cq-text)' }}>
           Explore Jhalwa &amp; IIITA
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--cq-muted)' }}>
           Discover campus quests, hidden study corners, and verified local guides.
         </p>
-      </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <RetroButton variant="primary" size="sm">
+            Start Quest
+          </RetroButton>
+          <RetroButton size="sm">Field Guide</RetroButton>
+        </div>
+      </RetroCard>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {[
@@ -19,10 +29,14 @@ export default function ExplorePage() {
           { title: 'Active Quests', desc: 'Weekly scavenger challenges for freshers & seniors.' },
           { title: 'Student Tips', desc: 'Shortcut routes, Wi-Fi zones, and hostel essentials.' },
         ].map((card) => (
-          <article key={card.title} className="rounded-xl border border-slate-200 bg-white p-4">
-            <h3 className="text-sm font-semibold text-slate-900">{card.title}</h3>
-            <p className="mt-1 text-xs text-slate-600">{card.desc}</p>
-          </article>
+          <RetroCard key={card.title} variant="rounded">
+            <h3 className="retro-heading text-[11px]" style={{ color: 'var(--cq-text)' }}>
+              {card.title}
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--cq-muted)' }}>
+              {card.desc}
+            </p>
+          </RetroCard>
         ))}
       </div>
     </section>

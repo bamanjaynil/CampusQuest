@@ -1,6 +1,6 @@
 import { APP_NAME } from '@campusquest/shared';
 import { useEffect, useState } from 'react';
-import Navbar, { type TabId, type UserRole } from './components/Navbar';
+import Navbar, { type TabId, type ThemeMode, type UserRole } from './components/Navbar';
 import AdminPage from './features/admin/AdminPage';
 import EatsPage from './features/eats/EatsPage';
 import ExplorePage from './features/explore/ExplorePage';
@@ -10,6 +10,7 @@ import ProfilePage from './features/profile/ProfilePage';
 interface AppProps {
   initialPath?: string;
   initialRole?: UserRole;
+  initialTheme?: ThemeMode;
 }
 
 const VALID_TABS: ReadonlySet<string> = new Set<TabId>([
@@ -41,8 +42,13 @@ function getBrowserPath(fallback?: string): string {
   return '/explore';
 }
 
-export default function App({ initialPath, initialRole = 'student' }: AppProps) {
+export default function App({
+  initialPath,
+  initialRole = 'student',
+  initialTheme = 'day',
+}: AppProps) {
   const [role, setRole] = useState<UserRole>(initialRole);
+  const [theme, setTheme] = useState<ThemeMode>(initialTheme);
   const [pathname, setPathname] = useState<string>(() => getBrowserPath(initialPath));
 
   useEffect(() => {
@@ -81,6 +87,10 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
     }
   };
 
+  const handleThemeToggle = () => {
+    setTheme((prev) => (prev === 'day' ? 'night' : 'day'));
+  };
+
   const renderPage = () => {
     switch (activeTab) {
       case 'explore':
@@ -97,16 +107,18 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="cq-shell" data-theme={theme}>
       <Navbar
         appName={APP_NAME}
         activeTab={activeTab}
         role={role}
+        theme={theme}
         onNavigate={navigate}
         onRoleChange={handleRoleChange}
+        onThemeToggle={handleThemeToggle}
       />
 
-      <main className="mx-auto max-w-5xl px-4 pt-5 pb-24 sm:px-6 md:pb-10">{renderPage()}</main>
+      <main className="mx-auto max-w-5xl px-3 pt-5 pb-24 sm:px-6 md:pb-10">{renderPage()}</main>
     </div>
   );
 }

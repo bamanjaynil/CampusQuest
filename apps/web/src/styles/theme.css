@@ -1,0 +1,149 @@
+:root,
+[data-theme='day'] {
+  --cq-bg: #f6f1dc;
+  --cq-surface: #fffdf5;
+  --cq-surface-alt: #ede4c5;
+  --cq-text: #1a1c2c;
+  --cq-muted: #4b5267;
+  --cq-border: #1a1c2c;
+  --cq-primary: #2063e0;
+  --cq-primary-contrast: #ffffff;
+  --cq-xp: #b45309;
+  --cq-xp-bg: #fef3c7;
+  --cq-open: #15803d;
+  --cq-open-bg: #dcfce7;
+  --cq-closed: #b91c1c;
+  --cq-closed-bg: #fee2e2;
+  --cq-nav-bg: #fff9e6;
+}
+
+[data-theme='night'] {
+  --cq-bg: #121726;
+  --cq-surface: #1b2236;
+  --cq-surface-alt: #252f4a;
+  --cq-text: #eef2ff;
+  --cq-muted: #b4c0e0;
+  --cq-border: #6b7db3;
+  --cq-primary: #4f8bff;
+  --cq-primary-contrast: #0b1020;
+  --cq-xp: #ffd166;
+  --cq-xp-bg: #3b2f13;
+  --cq-open: #4ade80;
+  --cq-open-bg: #133524;
+  --cq-closed: #f87171;
+  --cq-closed-bg: #3b171b;
+  --cq-nav-bg: #171e30;
+}
+
+body {
+  margin: 0;
+  font-family:
+    'Space Grotesk',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-color: var(--cq-bg);
+  color: var(--cq-text);
+  overflow-x: hidden;
+}
+
+.cq-shell {
+  min-height: 100vh;
+  background-color: var(--cq-bg);
+  color: var(--cq-text);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.retro-heading {
+  font-family: 'Press Start 2P', monospace;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.retro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 2px solid var(--cq-border);
+  padding: 0.25rem 0.6rem;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.625rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.retro-badge--open {
+  background-color: var(--cq-open-bg);
+  color: var(--cq-open);
+}
+
+.retro-badge--closed {
+  background-color: var(--cq-closed-bg);
+  color: var(--cq-closed);
+}
+
+.retro-badge--xp {
+  background-color: var(--cq-xp-bg);
+  color: var(--cq-xp);
+}
+
+.cq-card.nes-container {
+  background-color: var(--cq-surface);
+  color: var(--cq-text);
+  border-color: var(--cq-border);
+  padding: 1rem 1.15rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.cq-card.nes-container.with-title > .title {
+  background-color: var(--cq-surface);
+  color: var(--cq-text);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+[data-theme='night'] .cq-card.nes-container.is-dark {
+  background-color: var(--cq-surface-alt);
+  border-color: var(--cq-border);
+}
+
+.nes-btn.cq-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.65rem;
+  line-height: 1.3;
+  padding: 0.45rem 0.75rem;
+  white-space: nowrap;
+}
+
+.nes-btn.cq-btn--sm {
+  font-size: 0.58rem;
+  padding: 0.3rem 0.55rem;
+}
+
+@media (max-width: 480px) {
+  .cq-card.nes-container {
+    padding: 0.85rem 0.9rem;
+  }
+}
+
+.cq-nav-desktop {
+  display: none;
+}
+
+.cq-nav-mobile {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .cq-nav-desktop {
+    display: flex;
+  }
+
+  .cq-nav-mobile {
+    display: none;
+  }
+}

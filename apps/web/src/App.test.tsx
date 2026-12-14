@@ -10,6 +10,8 @@ describe('App shell and 5-tab routing', () => {
     expect(html).toContain('/map');
     expect(html).toContain('/eats');
     expect(html).toContain('/profile');
+    expect(html).toContain('nes-container');
+    expect(html).toContain('nes-btn');
     expect(html).not.toContain('href="/admin"');
   });
 
@@ -29,5 +31,10 @@ describe('App shell and 5-tab routing', () => {
     expect(renderToStaticMarkup(<App initialPath="/map" />)).toContain('Interactive Campus Map');
     expect(renderToStaticMarkup(<App initialPath="/eats" />)).toContain('Campus &amp; Jhalwa Eats');
     expect(renderToStaticMarkup(<App initialPath="/profile" />)).toContain('Explorer Profile');
+  });
+
+  it('supports day and night retro theme tokens', () => {
+    expect(renderToStaticMarkup(<App initialTheme="day" />)).toContain('data-theme="day"');
+    expect(renderToStaticMarkup(<App initialTheme="night" />)).toContain('data-theme="night"');
   });
 });

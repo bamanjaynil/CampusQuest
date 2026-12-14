@@ -1,4 +1,6 @@
 import type { UserRole } from '../../components/Navbar';
+import RetroButton from '../../components/RetroButton';
+import RetroCard from '../../components/RetroCard';
 
 interface ProfilePageProps {
   role: UserRole;
@@ -7,19 +9,27 @@ interface ProfilePageProps {
 export default function ProfilePage({ role }: ProfilePageProps) {
   return (
     <section className="space-y-4">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <span className="inline-flex rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700">
-          /profile
-        </span>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Explorer Profile</h2>
-        <p className="mt-1 text-sm text-slate-600">
+      <RetroCard title="/profile">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="retro-badge retro-badge--xp">LVL 4 • 420 XP</span>
+          <span className="retro-badge retro-badge--open capitalize">{role}</span>
+        </div>
+        <h2 className="retro-heading mt-3 text-sm sm:text-base" style={{ color: 'var(--cq-text)' }}>
+          Explorer Profile
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--cq-muted)' }}>
           Track earned XP, discovered campus pins, and saved food spots.
         </p>
-        <div className="mt-4 inline-flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700">
-          <span>Active Role:</span>
-          <span className="font-semibold capitalize text-indigo-700">{role}</span>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="text-xs font-medium" style={{ color: 'var(--cq-muted)' }}>
+            Active Role:
+          </span>
+          <span className="retro-badge retro-badge--xp capitalize">{role}</span>
+          <RetroButton variant="primary" size="sm">
+            View Badges
+          </RetroButton>
         </div>
-      </div>
+      </RetroCard>
     </section>
   );
 }
