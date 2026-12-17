@@ -1,0 +1,169 @@
+.retro-state-frame {
+  --placeholder: color-mix(in srgb, var(--muted) 18%, var(--card));
+}
+
+.retro-state-status {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-block-end: 1rem;
+  color: var(--ink);
+  font: 400 clamp(0.59rem, 2vw, 0.74rem)/1.65 var(--font-pixel);
+}
+
+.retro-state-status::before {
+  content: '';
+  width: 0.65rem;
+  height: 0.65rem;
+  flex: none;
+  background: var(--gold-xp);
+  box-shadow: 2px 2px var(--shadow);
+}
+
+.retro-placeholder {
+  display: block;
+  min-width: 0;
+  background: var(--placeholder, var(--shadow));
+  animation: retro-placeholder-pulse 1.4s steps(4, end) infinite alternate;
+}
+
+.retro-placeholder[data-shape='line'] {
+  width: 82%;
+  height: 0.7rem;
+}
+.retro-placeholder[data-shape='badge'] {
+  width: 2.5rem;
+  height: 0.95rem;
+}
+.retro-placeholder[data-shape='avatar'] {
+  width: 2.5rem;
+  aspect-ratio: 1;
+}
+.retro-state-stack {
+  display: grid;
+  gap: 0.65rem;
+}
+.retro-state-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(0.45rem, 3vw, 0.9rem);
+  align-items: center;
+  padding: 0.6rem;
+  border: 2px solid color-mix(in srgb, var(--pixel) 52%, var(--card));
+  background: var(--surface);
+}
+.retro-state-copy {
+  display: grid;
+  gap: 0.5rem;
+}
+.retro-state-quests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+.retro-state-quests .retro-state-row {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.retro-state-xp[data-shape] {
+  width: 100%;
+  height: 0.9rem;
+}
+.retro-state-map {
+  position: relative;
+  min-height: 8.75rem;
+  border: 2px solid var(--pixel);
+  background:
+    repeating-linear-gradient(0deg, var(--placeholder) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, var(--placeholder) 0 1px, var(--surface) 1px 22px);
+}
+.retro-state-map [data-shape='block'] {
+  position: absolute;
+  inset: 20% 28%;
+  border: 3px solid var(--shadow);
+}
+.retro-state-map [data-shape='badge'] {
+  position: absolute;
+  inset: auto auto 15% 10%;
+}
+.retro-state-map [data-shape='badge']:last-child {
+  inset: 15% 10% auto auto;
+}
+.retro-state-map-tools {
+  display: flex;
+  justify-content: end;
+  gap: 0.4rem;
+  margin-block-start: 0.65rem;
+}
+
+.retro-state-empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.85rem;
+  min-height: 12rem;
+  text-align: center;
+}
+.retro-state-empty h3 {
+  overflow-wrap: anywhere;
+}
+.retro-state-empty p {
+  max-width: 34ch;
+  color: var(--muted);
+}
+.retro-state-icon {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 2px solid var(--pixel);
+  color: var(--focus);
+  background: var(--surface);
+  box-shadow: 3px 3px var(--shadow);
+}
+.retro-state-empty button {
+  max-width: 100%;
+  white-space: normal;
+}
+
+@keyframes retro-placeholder-pulse {
+  from {
+    opacity: 0.59;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .retro-placeholder {
+    animation: none;
+  }
+}
+
+.retro-state-preview {
+  width: min(58rem, 100% - 2rem);
+  margin: 2rem auto;
+}
+.retro-state-preview header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.35rem;
+}
+.retro-state-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.3rem;
+}
+.retro-state-preview-grid > div {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+@media (max-width: 42rem) {
+  .retro-state-preview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
